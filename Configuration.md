@@ -33,7 +33,12 @@ This is the structure of the Haystack runner configuration file:
       </Type>
     </RunnerInitializers>
     <HaystackAddinName></HaystackAddinName><!-- A DLL that in the following directory:
-      [HaystackBaseDirectory]\Runner\[Framework]\[RunnerFramework]\[RunnerFrameworkVersion]\HaystackAddinInitializer\
+      [HaystackBaseDirectory]
+        Runner
+          [Framework]
+            [RunnerFramework]
+              [RunnerFrameworkVersion]
+                HaystackAddinInitializer
       The assembly must contain a RunnerFrameworkInitializerAttribute assembly attribute.
       Defaults to Haystack.Runner.[RunnerFramework].Initializer.dll.
       This is currently used for NUnit 3 support. It rewrites the assembly and
@@ -47,28 +52,32 @@ This is the structure of the Haystack runner configuration file:
       </Type>
     </InitializeTestFramework>
     <InitializeTestSuite><!-- Type references to classes that implement
-      IInitializeTestSuite. This is run in the test runner process before a test suite is run. -->
+      IInitializeTestSuite. This is run in the test runner process
+      before a test suite is run. -->
       <Type><!-- There can be more than one of these. -->
         <AssemblyFile></AssemblyFile>
         <Type></Type>
       </Type>
     </InitializeTestSuite>
     <CleanUpTestSuite><!-- Type references to classes that implement
-      ICleanUpTestSuite. This is run in the test runner process after a test suite has run. -->
+      ICleanUpTestSuite. This is run in the test runner process
+      after a test suite has run. -->
       <Type><!-- There can be more than one of these. -->
         <AssemblyFile></AssemblyFile>
         <Type></Type>
       </Type>
     </CleanUpTestSuite>
     <InitializeTestMethod><!-- Type references to classes that implement 
-      IInitializeTestMethod. This is run in the test runner process before a test method is run. -->
+      IInitializeTestMethod. This is run in the test runner process
+      before a test method is run. -->
       <Type><!-- There can be more than one of these. -->
         <AssemblyFile></AssemblyFile>
         <Type></Type>
       </Type>
     </InitializeTestMethod>
     <CleanUpTestMethod><!-- Type references to classes the implement
-      ICleanUpTestMethod. This is run in the test runner process after a test method has run. -->
+      ICleanUpTestMethod. This is run in the test runner process
+      after a test method has run. -->
       <Type><!-- There can be more than one of these. -->
         <AssemblyFile></AssemblyFile>
         <Type></Type>
