@@ -102,5 +102,22 @@ This is the structure of the Haystack runner configuration file:
     <InterceptionFrameworkVersion></InterceptionFrameworkVersion><!-- Required.
       Corresponds to a directory in the InterceptionFramework directory. -->
   </Interception>
+  <StaticAnalysis><!-- There can be more than one of these. -->
+    <StaticAnalysisProvider></StaticAnalysisProvider><!-- Required. Corresponds to a
+      directory in the
+      [HaystackBaseDirectory]\Runner\[Framework]\Diagnostics\StaticAnalysis directory. -->
+    <StaticAnalysisRunner><!-- Required. A type reference to a class that implements
+      the IStaticAnalysis interface. -->
+      <AssemblyFile></AssemblyFile>
+      <Type></Type>
+    </StaticAnalysisRunner>
+    <Name></Name><!-- Identifies this static analysis. -->
+    <IncludedItems><!-- The items to include in the analysis. -->
+      <Item></Item><!-- There can be more than one of these. -->
+    </IncludedItems>
+    <ExcludedItems><!-- The items to exclude from the analysis. -->
+      <Item></Item><!-- There can be more than one of these. -->
+    </ExcludedItems>
+  </StaticAnalysis>
 </HaystackConfiguration>
 ```
