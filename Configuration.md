@@ -91,15 +91,16 @@ This is the structure of the Haystack runner configuration file:
     <CodeCoverageProviderAssembly></CodeCoverageProviderAssembly><!-- Required. A DLL
       in the CodeCoverageFramework directory that contains a
       CodeCoverageProviderAttribute assembly attribute. -->
-    <CodeCoverageFilter></CodeCoverageFilter><!-- The filter of assemblies to run code coverage on.
-      The format of this is dependent on the code coverage framework used. -->
+    <CodeCoverageFilter></CodeCoverageFilter><!-- The filter of assemblies
+      to run code coverage on. The format of this is dependent on the
+      code coverage framework used. -->
   </CodeCoverage>
   <Interception><!-- There can be more than one of these. -->
     <InterceptionFramework></InterceptionFramework><!-- Required. Corresponds to a
       directory in the
       [HaystackBaseDirectory]\Runner\[Framework]\Diagnostics\Interception directory. -->
-    <InterceptionFrameworkVersion></InterceptionFrameworkVersion><!-- Required. Corresponds
-      to a directory in the InterceptionFramework directory. -->
+    <InterceptionFrameworkVersion></InterceptionFrameworkVersion><!-- Required.
+      Corresponds to a directory in the InterceptionFramework directory. -->
   </Interception>
 </HaystackConfiguration>
 ```
