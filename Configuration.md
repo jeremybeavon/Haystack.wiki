@@ -1,0 +1,70 @@
+This is the structure of the Haystack runner configuration file:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<HaystackConfiguration>
+  <HaystackBaseDirectory></HaystackBaseDirectory><!-- Required. Relative to the path of the config file. -->
+  <OutputDirectory></OutputDirectory><!-- Required. Relative to the path of the config file. -->
+  <Runner><!-- Required -->
+    <RunnerFramework></RunnerFramework><!-- Required. Corresponds to a directory in the [HaystackBaseDirectory]\Runner\[Framework]\ directory. -->
+    <RunnerFrameworkVersion></RunnerFrameworkVersion><!-- Required. Corresponds to a directory in the RunnerFramework directory. -->
+    <RunnerExe></RunnerExe><!-- Required. The exe file to run. Must be in the RunnerFrameworkVersion. -->
+    <AssemblyToTest></AssemblyToTest><!-- This is currently used for NUnit 3 support. It rewrites the assembly and
+       adds an assembly attribute. This is used to inject functionality into the test. This currently might have issues
+       with strongly named test assemblies. -->
+    <RunnerArguments><RunnerArguments><!-- The arguments to pass to the RunnerExe. -->
+    <RunnerArgumentProvider><!-- A type reference to a class that implements IRunnerArgumentsProvider. -->
+      <AssemblyFile></AssemblyFile>
+      <Type></Type>
+    </RunnerArgumentProvider>
+    <RunnerInitializers><!-- A type reference to a class that implements IRunnerInitializer. This runs before the
+      RunnerExe starts. There can be more than one of these. -->
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </RunnerInitializers>
+    <HaystackAddinName></HaystackAddinName><!-- A DLL that in the following directory:
+      [HaystackBaseDirectory]\Runner\[Framework]\[RunnerFramework]\[RunnerFrameworkVersion]\HaystackAddinInitializer\
+      The assembly must contain a RunnerFrameworkInitializerAttribute assembly attribute.
+      Defaults to Haystack.Runner.[RunnerFramework].Initializer.dll.
+      This is currently used for NUnit 3 support. It rewrites the assembly and
+      adds an assembly attribute. This is used to inject functionality into the test. -->
+    <InitializeTestFramework><!-- A type reference to class the implements IInitializeTestFramework. This is run
+      in the test runner process before any test has run. -->
+      <Type><!-- There can be more than one of these. -->
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </InitializeTestFramework>
+    <InitializeTestSuite><!-- A type reference to class the implements IInitializeTestSuite. This is run
+      in the test runner process before a test suite is run. -->
+      <Type><!-- There can be more than one of these. -->
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </InitializeTestSuite>
+    <CleanUpTestSuite><!-- A type reference to class the implements ICleanUpTestSuite. This is run
+      in the test runner process after a test suite has run. -->
+      <Type><!-- There can be more than one of these. -->
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </CleanUpTestSuite>
+    <InitializeTestMethod><!-- A type reference to class the implements IInitializeTestMethod. This is run
+      in the test runner process before a test method is run. -->
+      <Type><!-- There can be more than one of these. -->
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </InitializeTestMethod>
+    <CleanUpTestMethod><!-- A type reference to class the implements ICleanUpTestMethod. This is run
+      in the test runner process after a test method has run. -->
+      <Type><!-- There can be more than one of these. -->
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </CleanUpTestMethod>
+  </Runner>
+</HaystackConfiguration>
+```
