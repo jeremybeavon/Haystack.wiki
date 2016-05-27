@@ -1,5 +1,84 @@
-This is the structure of the Haystack runner configuration file:
+This is the structure of the Haystack runner configuration file.
 
+**Without documentation**
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<HaystackConfiguration>
+  <HaystackBaseDirectory></HaystackBaseDirectory>
+  <OutputDirectory></OutputDirectory>
+  <Runner>
+    <RunnerFramework></RunnerFramework>
+    <RunnerFrameworkVersion></RunnerFrameworkVersion>
+    <RunnerExe></RunnerExe>
+    <AssemblyToTest></AssemblyToTest>
+    <RunnerArguments><RunnerArguments>
+    <RunnerArgumentProvider>
+      <AssemblyFile></AssemblyFile>
+      <Type></Type>
+    </RunnerArgumentProvider>
+    <RunnerInitializers>
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </RunnerInitializers>
+    <HaystackAddinName></HaystackAddinName>
+    <InitializeTestFramework>
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </InitializeTestFramework>
+    <InitializeTestSuite>
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </InitializeTestSuite>
+    <CleanUpTestSuite>
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </CleanUpTestSuite>
+    <InitializeTestMethod>
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </InitializeTestMethod>
+    <CleanUpTestMethod>
+      <Type>
+        <AssemblyFile></AssemblyFile>
+        <Type></Type>
+      </Type>
+    </CleanUpTestMethod>
+  </Runner>
+  <CodeCoverage>
+    <CodeCoverageFramework></CodeCoverageFramework>
+    <CodeCoverageFilter></CodeCoverageFilter>
+  </CodeCoverage>
+  <Interception>
+    <InterceptionFramework></InterceptionFramework>
+    <InterceptionFrameworkVersion></InterceptionFrameworkVersion>
+  </Interception>
+  <StaticAnalysis>
+    <StaticAnalysisProvider></StaticAnalysisProvider>
+      <AssemblyFile></AssemblyFile>
+      <Type></Type>
+    </StaticAnalysisRunner>
+    <Name></Name>
+    <IncludedItems>
+      <Item></Item>
+    </IncludedItems>
+    <ExcludedItems>
+      <Item></Item>
+    </ExcludedItems>
+  </StaticAnalysis>
+</HaystackConfiguration>
+```
+
+**With documentation**
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <HaystackConfiguration>
