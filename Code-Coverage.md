@@ -31,7 +31,7 @@
     ```csharp
 public interface IBeforeTestRun
 {
-    void BeforeTestRun(ITestRunContext testRunContext, ICodeCoverageContext codeCoverageContext);
+        void BeforeTestRun(ITestRunContext testRunContext, ICodeCoverageContext codeCoverageContext);
 }
     ```
 
@@ -40,7 +40,7 @@ public interface IBeforeTestRun
     ```csharp
 public interface IAfterTestRun
 {
-    void AfterTestRun(ICodeCoverageContext codeCoverageContext);
+        void AfterTestRun(ICodeCoverageContext codeCoverageContext);
 }
     ```
 
@@ -49,9 +49,9 @@ public interface IAfterTestRun
     ```csharp
 public interface ITestRunContext
 {
-    string Exe { get; set; }
-    string Arguments { get; set; }
-    string StandardOutputFile { get; set; }
+        string Exe { get; set; }
+        string Arguments { get; set; }
+        string StandardOutputFile { get; set; }
 }
     ```
 
@@ -60,8 +60,8 @@ public interface ITestRunContext
     ```csharp
 public interface ICodeCoverageContext
 {
-    string CodeCoverageFilter { get; }
-    string OutputDirectory { get; }
+         string CodeCoverageFilter { get; }
+         string OutputDirectory { get; }
 }
     ```
 3. Call the IBeforeTestRun.BeforeTestRun method if it is implemented.
