@@ -9,7 +9,6 @@ Runner
     Diagnostics
       Amendments
         [AmendmentProvider]
-          [AmendmentProviderVersion]
       CodeCoverage
         [CodeCoverageProvider]
       Interception
